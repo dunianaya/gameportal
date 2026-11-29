@@ -87,6 +87,8 @@ const GameIframeModal = ({
   if (!consoleData) return null;
 
   const currentEmbedUrl = resolveGameUrl(selectedGame?.embedUrl || consoleData.defaultIframeUrl);
+  const isIframeBlockedDomain =
+    typeof currentEmbedUrl === 'string' && currentEmbedUrl.includes('dragonballbt3.online');
 
   const handleReloadIframe = () => {
     setIframeLoading(true);
@@ -226,46 +228,83 @@ const GameIframeModal = ({
 
       {/* Main Iframe Canvas Display Area */}
       <div className="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
-        {/* Loading Spinner */}
-        {iframeLoading && (
-          <div className="absolute inset-0 z-10 bg-gaming-darkest/90 backdrop-blur-xs flex flex-col items-center justify-center p-4">
-            <div className="w-16 h-16 rounded-2xl bg-cyan-950/80 border-2 border-cyan-400 flex items-center justify-center mb-4 shadow-neon-cyan animate-pulse">
-              <Gamepad2 className="w-8 h-8 text-cyan-400" />
+        {isIframeBlockedDomain ? (
+          <div className="w-full h-full bigpicture-bg flex items-center justify-center p-6">
+            <div className="max-w-lg w-full rounded-3xl bg-[#071428]/95 border border-sky-400/35 shadow-[0_20px_60px_rgba(14,165,233,0.3)] p-6 sm:p-8 text-center space-y-5">
+              {selectedGame?.coverImage && (
+                <div className="w-full h-44 rounded-2xl overflow-hidden border border-sky-400/30">
+                  <img
+                    src={selectedGame.coverImage}
+                    alt={selectedGame.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <div className="space-y-2">
+                <h3 className="font-orbitron font-black text-xl text-white">
+                  {selectedGame?.title || consoleData.name}
+                </h3>
+                <p className="text-xs sm:text-sm font-tech text-sky-200/80">
+                  Server game ini (<code className="text-sky-300">dragonballbt3.online</code>) mengaktifkan proteksi{' '}
+                  <code className="text-sky-300">X-Frame-Options: sameorigin</code> sehingga browser melarangnya tampil di dalam iframe.
+                </p>
+              </div>
+              <a
+                href={currentEmbedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={playClickSound}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-orbitron font-black text-xs sm:text-sm text-white bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 border border-sky-300/60 shadow-[0_0_25px_rgba(56,189,248,0.5)] transition-all"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>BUKA &amp; MAINKAN DI TAB BARU</span>
+              </a>
             </div>
-            <Loader2 className="w-7 h-7 text-cyan-400 animate-spin mb-3" />
-            <h3 className="font-orbitron font-bold text-white text-base tracking-wide">
-              MEMUAT GAME EMULATOR...
-            </h3>
-            <p className="text-xs text-slate-400 font-tech mt-1 max-w-sm text-center">
-              Menghubungkan ke web game source dari database MySQL. Tunggu sejenak hingga aset game siap dimainkan.
-            </p>
           </div>
+        ) : (
+          <>
+            {/* Loading Spinner */}
+            {iframeLoading && (
+              <div className="absolute inset-0 z-10 bg-gaming-darkest/90 backdrop-blur-xs flex flex-col items-center justify-center p-4">
+                <div className="w-16 h-16 rounded-2xl bg-cyan-950/80 border-2 border-cyan-400 flex items-center justify-center mb-4 shadow-neon-cyan animate-pulse">
+                  <Gamepad2 className="w-8 h-8 text-cyan-400" />
+                </div>
+                <Loader2 className="w-7 h-7 text-cyan-400 animate-spin mb-3" />
+                <h3 className="font-orbitron font-bold text-white text-base tracking-wide">
+                  MEMUAT GAME EMULATOR...
+                </h3>
+                <p className="text-xs text-slate-400 font-tech mt-1 max-w-sm text-center">
+                  Menghubungkan ke web game source dari database MySQL. Tunggu sejenak hingga aset game siap dimainkan.
+                </p>
+              </div>
+            )}
+
+            {/* The Iframe Container */}
+            <iframe
+              key={iframeKey}
+              src={currentEmbedUrl}
+              title={selectedGame?.title || consoleData.name}
+              onLoad={() => setIframeLoading(false)}
+              className="w-full h-full border-0"
+              allow="autoplay; fullscreen; gamepad; midi"
+              allowFullScreen
+            />
+
+            {/* Quick Fallback Notice for X-Frame-Options / SameOrigin Sites */}
+            <div className="absolute top-3 right-3 z-20 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071428]/90 backdrop-blur-md border border-sky-400/30 text-[11px] font-tech text-sky-200 shadow-lg">
+              <span className="hidden sm:inline">Layar kosong / diblokir situs asal?</span>
+              <a
+                href={currentEmbedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-orbitron font-bold text-[10px] flex items-center gap-1 transition-colors"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>Buka di Tab Baru</span>
+              </a>
+            </div>
+          </>
         )}
-
-        {/* The Iframe Container */}
-        <iframe
-          key={iframeKey}
-          src={currentEmbedUrl}
-          title={selectedGame?.title || consoleData.name}
-          onLoad={() => setIframeLoading(false)}
-          className="w-full h-full border-0"
-          allow="autoplay; fullscreen; gamepad; midi"
-          allowFullScreen
-        />
-
-        {/* Quick Fallback Notice for X-Frame-Options / SameOrigin Sites */}
-        <div className="absolute top-3 right-3 z-20 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071428]/90 backdrop-blur-md border border-sky-400/30 text-[11px] font-tech text-sky-200 shadow-lg">
-          <span className="hidden sm:inline">Layar kosong / diblokir situs asal?</span>
-          <a
-            href={currentEmbedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-orbitron font-bold text-[10px] flex items-center gap-1 transition-colors"
-          >
-            <ExternalLink className="w-3 h-3" />
-            <span>Buka di Tab Baru</span>
-          </a>
-        </div>
 
         {/* Floating Game Switcher Pill (untuk mobile / tablet jika ada banyak game) */}
         {consoleData.gameLinks && consoleData.gameLinks.length > 1 && (
