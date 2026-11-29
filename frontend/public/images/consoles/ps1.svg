@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" fill="none">
+  <!-- Classic PlayStation-inspired P + S 3D ribbon emblem -->
+  <path d="M52 12v72l14 4V26c0-4 2-6 5-5 4 1 5 4 5 9v18c10 4 17-1 17-12 0-12-6-18-19-22L52 12z" fill="#EF4444"/>
+  <path d="M52 58L18 70c-6 2-8 7-3 10 5 3 13 3 21 0l16-6V64l-14 5c-4 1-7 0-5-2 2-1 6-3 11-5l8-3V58z" fill="#3B82F6"/>
+  <path d="M76 58l28 10c7 2 10 7 4 11-6 4-15 4-24 1l-18-6v-8l18 6c4 1 7 0 5-2-2-2-6-3-13-5V58z" fill="#10B981"/>
+  <path d="M66 64l10 3v9l-10-3v-9z" fill="#F59E0B"/>
+</svg>

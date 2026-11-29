@@ -13,7 +13,7 @@ const consolesList = [
     generation: '32-bit CD-ROM (Gen 5)',
     releaseYear: 1994,
     description: 'Konsol revolusioner dari Sony yang mempopulerkan era grafis 3D poligon dan audio CD interaktif.',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Playstation_logo_colour.svg/320px-Playstation_logo_colour.svg.png',
+    logoUrl: './images/consoles/ps1.svg',
     coverImage: 'https://images.unsplash.com/photo-1526509867162-5b0c0d1b4b33?auto=format&fit=crop&w=800&q=80',
     themeColor: '#3b82f6',
     accentColor: '#f43f5e',

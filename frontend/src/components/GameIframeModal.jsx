@@ -107,7 +107,16 @@ const GameIframeModal = ({
                 src={consoleData.logoUrl}
                 alt={consoleData.shortName}
                 className="max-h-8 max-w-full object-contain filter drop-shadow-md"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.nextSibling) {
+                    e.currentTarget.nextSibling.style.display = 'flex';
+                  }
+                }}
               />
+              <span className="hidden items-center justify-center font-orbitron font-black text-xs text-sky-300">
+                {consoleData.shortName.substring(0, 3)}
+              </span>
             </div>
           ) : (
             <div
