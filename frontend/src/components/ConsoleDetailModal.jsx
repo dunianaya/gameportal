@@ -310,9 +310,23 @@ const ConsoleDetailModal = ({
                   {gameList.map((game) => (
                     <div
                       key={game.id}
-                      className="group bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between shadow-sm hover:shadow-neon-cyan"
+                      className="group bg-[#081730]/95 hover:bg-[#0d2244]/95 border border-blue-500/25 hover:border-sky-400/70 rounded-2xl overflow-hidden transition-all duration-200 flex flex-col justify-between shadow-sm hover:shadow-[0_0_24px_rgba(56,189,248,0.3)]"
                     >
                       <div>
+                        {game.coverImage && (
+                          <div className="w-full h-36 bg-[#050f20] overflow-hidden relative border-b border-blue-500/20">
+                            <img
+                              src={game.coverImage}
+                              alt={game.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              onError={(e) => {
+                                e.currentTarget.parentElement.style.display = 'none';
+                              }}
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#081730] via-transparent to-transparent opacity-70" />
+                          </div>
+                        )}
+                        <div className="p-4">
                         {/* Header Game Card */}
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="font-orbitron font-black text-sm text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
@@ -346,10 +360,11 @@ const ConsoleDetailModal = ({
                             </>
                           )}
                         </div>
+                        </div>
                       </div>
 
                       {/* Action Buttons: Main di Iframe & Buka Link Luar */}
-                      <div className="flex items-center gap-2 pt-3 mt-3 border-t border-slate-800/80">
+                      <div className="flex items-center gap-2 px-4 pb-4 pt-3 mt-1 border-t border-blue-500/20">
                         <button
                           onClick={() => handleLaunchGame(game)}
                           className="flex-1 px-3 py-2 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-black font-orbitron font-bold text-xs rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition-all transform active:scale-95 cursor-pointer"
