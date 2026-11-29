@@ -14,6 +14,7 @@ import {
   FolderOpen,
 } from 'lucide-react';
 import { playClickSound } from '../utils/audioSystem';
+import { resolveGameUrl } from '../utils/urlHelper';
 
 const MANUFACTURER_TABS = [
   { id: 'ALL', label: 'Semua Game' },
@@ -216,7 +217,7 @@ const ConsoleFlexWrapList = ({ consoles = [], onSelectConsole, onLaunchGame }) =
                   </button>
 
                   <a
-                    href={focusedGame.embedUrl}
+                    href={resolveGameUrl(focusedGame.embedUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={playClickSound}

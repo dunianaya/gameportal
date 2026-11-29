@@ -15,6 +15,7 @@ import {
 import api from '../services/api';
 import HeaderPrayerClock from './HeaderPrayerClock';
 import { playClickSound } from '../utils/audioSystem';
+import { resolveGameUrl } from '../utils/urlHelper';
 
 const GameIframeModal = ({ 
   consoleData, 
@@ -85,7 +86,7 @@ const GameIframeModal = ({
 
   if (!consoleData) return null;
 
-  const currentEmbedUrl = selectedGame?.embedUrl || consoleData.defaultIframeUrl;
+  const currentEmbedUrl = resolveGameUrl(selectedGame?.embedUrl || consoleData.defaultIframeUrl);
 
   const handleReloadIframe = () => {
     setIframeLoading(true);

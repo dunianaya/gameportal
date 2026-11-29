@@ -18,6 +18,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { playClickSound, playLaunchSound } from '../utils/audioSystem';
+import { resolveGameUrl } from '../utils/urlHelper';
 
 // Helper pemetaan URL kategori spesifik ke https://playretrogames.online/
 const getPlayRetroGamesCategoryUrl = (consoleItem) => {
@@ -374,7 +375,7 @@ const ConsoleDetailModal = ({
                         </button>
 
                         <a
-                          href={game.embedUrl}
+                          href={resolveGameUrl(game.embedUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={playClickSound}
