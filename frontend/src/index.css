@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #050d1a;
+    color: #e2e8f0;
+  }
+  
+  h1, h2, h3, h4, .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .font-tech {
+    font-family: 'Chakra Petch', monospace;
+  }
+}
+
+/* Big Picture Blue Background Mesh */
+.bigpicture-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(37, 99, 235, 0.28), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(14, 165, 233, 0.22), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(29, 78, 216, 0.24), transparent 70%),
+    linear-gradient(180deg, #040b16 0%, #071428 50%, #040c1a 100%);
+}
+
+/* Custom Blue Big Picture Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #061020;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* Cyber Scanline effect (subtle) */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(18, 22, 38, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-glow {
+  background: rgba(18, 22, 38, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+}
+

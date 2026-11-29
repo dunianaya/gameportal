@@ -1,0 +1,21 @@
+{
+  "name": "gameportal",
+  "version": "1.0.0",
+  "description": "GamePortal Hub - 3D Retro & Modern Online Game Emulator",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "build": "cd frontend && npm install && npm run build && cd .. && powershell -Command \"Copy-Item -Path 'frontend/dist/*' -Destination 'backend/public' -Recurse -Force\""
+  },
+  "dependencies": {
+    "adhan": "^4.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}
+
