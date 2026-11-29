@@ -443,12 +443,13 @@ const App = () => {
           </div>
         ) : (
           <>
-            {/* Mode 2D: Card Box List Menyamping Flex-Wrap */}
+            {/* Mode 2D: Big Picture All-Games Library */}
             {viewMode === '2d' && (
               <div className="w-full h-full overflow-y-auto">
                 <ConsoleFlexWrapList
                   consoles={consoles}
                   onSelectConsole={handleSelectConsole}
+                  onLaunchGame={handleLaunchGame}
                 />
               </div>
             )}
