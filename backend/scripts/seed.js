@@ -81,8 +81,8 @@ const consolesList = [
       },
       {
         title: 'Need for Speed: Most Wanted',
-        embedUrl: 'https://web.nfsmwo.com/en-us/',
-        externalUrl: 'https://web.nfsmwo.com/en-us/',
+        embedUrl: 'https://web.nfsmwo.com/?utm_source=nfsmwo.com&utm_medium=hero&utm_campaign=mwo-website',
+        externalUrl: 'https://web.nfsmwo.com/?utm_source=nfsmwo.com&utm_medium=hero&utm_campaign=mwo-website',
         coverImage: './images/games/nfsmw.jpg',
         genre: 'Street Racing',
         rating: 5.0,

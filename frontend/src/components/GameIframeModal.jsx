@@ -87,13 +87,8 @@ const GameIframeModal = ({
   if (!consoleData) return null;
 
   const currentEmbedUrl = resolveGameUrl(selectedGame?.embedUrl || consoleData.defaultIframeUrl);
-  const isHttpParent =
-    typeof window !== 'undefined' && window.location.protocol === 'http:';
-  const isDragonBallBlocked =
+  const isIframeBlockedDomain =
     typeof currentEmbedUrl === 'string' && currentEmbedUrl.includes('dragonballbt3.online');
-  const isNfsSecureContextBlocked =
-    isHttpParent && typeof currentEmbedUrl === 'string' && currentEmbedUrl.includes('web.nfsmwo.com');
-  const isIframeBlockedDomain = isDragonBallBlocked || isNfsSecureContextBlocked;
 
   const handleReloadIframe = () => {
     setIframeLoading(true);
@@ -250,17 +245,8 @@ const GameIframeModal = ({
                   {selectedGame?.title || consoleData.name}
                 </h3>
                 <p className="text-xs sm:text-sm font-tech text-sky-200/80">
-                  {isNfsSecureContextBlocked ? (
-                    <>
-                      Game ini (<code className="text-sky-300">web.nfsmwo.com</code>) membutuhkan{' '}
-                      <code className="text-sky-300">HTTPS Secure Context</code> untuk Web Crypto API, sehingga perlu dibuka langsung di tab baru saat portal diakses lewat <code className="text-sky-300">HTTP</code>.
-                    </>
-                  ) : (
-                    <>
-                      Server game ini (<code className="text-sky-300">dragonballbt3.online</code>) mengaktifkan proteksi{' '}
-                      <code className="text-sky-300">X-Frame-Options: sameorigin</code> sehingga browser melarangnya tampil di dalam iframe.
-                    </>
-                  )}
+                  Server game ini (<code className="text-sky-300">dragonballbt3.online</code>) mengaktifkan proteksi{' '}
+                  <code className="text-sky-300">X-Frame-Options: sameorigin</code> sehingga browser melarangnya tampil di dalam iframe.
                 </p>
               </div>
               <a
