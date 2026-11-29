@@ -87,8 +87,11 @@ const GameIframeModal = ({
   if (!consoleData) return null;
 
   const currentEmbedUrl = resolveGameUrl(selectedGame?.embedUrl || consoleData.defaultIframeUrl);
-  const isIframeBlockedDomain =
+  const isNfsExternalOnly =
+    typeof currentEmbedUrl === 'string' && currentEmbedUrl.includes('web.nfsmwo.com');
+  const isDragonBallBlocked =
     typeof currentEmbedUrl === 'string' && currentEmbedUrl.includes('dragonballbt3.online');
+  const isIframeBlockedDomain = isDragonBallBlocked || isNfsExternalOnly;
 
   const handleReloadIframe = () => {
     setIframeLoading(true);
@@ -245,8 +248,16 @@ const GameIframeModal = ({
                   {selectedGame?.title || consoleData.name}
                 </h3>
                 <p className="text-xs sm:text-sm font-tech text-sky-200/80">
-                  Server game ini (<code className="text-sky-300">dragonballbt3.online</code>) mengaktifkan proteksi{' '}
-                  <code className="text-sky-300">X-Frame-Options: sameorigin</code> sehingga browser melarangnya tampil di dalam iframe.
+                  {isNfsExternalOnly ? (
+                    <>
+                      Game ini (<code className="text-sky-300">web.nfsmwo.com</code>) harus dibuka langsung di tab baru agar dapat berjalan penuh.
+                    </>
+                  ) : (
+                    <>
+                      Server game ini (<code className="text-sky-300">dragonballbt3.online</code>) mengaktifkan proteksi{' '}
+                      <code className="text-sky-300">X-Frame-Options: sameorigin</code> sehingga harus dibuka langsung di tab baru.
+                    </>
+                  )}
                 </p>
               </div>
               <a
